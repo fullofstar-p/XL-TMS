@@ -66,4 +66,16 @@ export const api = {
 
   // Import logs
   getImportLogs: () => http.get('/import/logs').then(r => r.data),
+
+  // Marketing / Driver Profiling & Package Recommendations
+  getMarketingOverview: () => http.get('/marketing/overview').then(r => r.data),
+  getDriverProfiles: (params?: { fleet_id?: number; energy_type?: string; tier?: string; q?: string }) =>
+    http.get('/marketing/profiles', { params }).then(r => r.data),
+  getPackages: () => http.get('/marketing/packages').then(r => r.data),
+  createPackage: (data: any) => http.post('/marketing/packages', data).then(r => r.data),
+  getRecommendations: (params?: { status?: string; package_id?: number; fleet_id?: number; vehicle_id?: number; q?: string }) =>
+    http.get('/marketing/recommendations', { params }).then(r => r.data),
+  updateRecommendationStatus: (id: number, data: { status: string; note?: string }) =>
+    http.put(`/marketing/recommendations/${id}/status`, data).then(r => r.data),
+  recomputeMarketing: () => http.post('/marketing/recompute').then(r => r.data),
 }
