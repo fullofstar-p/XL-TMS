@@ -21,6 +21,7 @@ import (
 
 	"xl-tms/internal/alert"
 	"xl-tms/internal/cleaning"
+	"xl-tms/internal/db"
 	"xl-tms/internal/geo"
 	"xl-tms/internal/model"
 )
@@ -370,6 +371,12 @@ func RunImport(opts Options) error {
 	log.Println("[import] Seeding dispatch orders for work dashboard...")
 	if err := seedDispatchOrders(opts.DB); err != nil {
 		return fmt.Errorf("seed dispatch orders: %w", err)
+	}
+
+	// Pre-aggregate hourly fleet activity stats for fast dashboard loading
+	log.Println("[import] Computing hourly fleet activity stats...")
+	if err := db.RefreshHourlyStats(opts.DB); err != nil {
+		return fmt.Errorf("refresh hourly stats: %w", err)
 	}
 
 	// Mark a realistic subset of historical alerts as processed/resolved so dashboard looks alive

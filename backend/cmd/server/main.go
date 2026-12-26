@@ -24,6 +24,10 @@ func main() {
 	}
 	defer sqlDB.Close()
 
+	if err := db.EnsureHourlyStats(sqlDB); err != nil {
+		log.Printf("[startup] warn: ensure hourly stats failed: %v", err)
+	}
+
 	hub := replay.NewHub(sqlDB)
 	srv := handler.NewServer(sqlDB, hub)
 

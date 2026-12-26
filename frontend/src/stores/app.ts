@@ -14,14 +14,14 @@ export const useAppStore = defineStore('app', {
   }),
   actions: {
     async loadMeta() {
-      const [fleets, vehicles, overview] = await Promise.all([
+      const [fleets, vehicles, alertStats] = await Promise.all([
         api.getFleets(),
         api.getVehicles(),
-        api.getDashboardOverview(),
+        api.getAlertStats(),
       ])
       this.fleets = fleets
       this.vehicles = vehicles
-      this.pendingAlertCount = overview?.kpi?.pending_alerts ?? 0
+      this.pendingAlertCount = alertStats?.status_counts?.pending ?? 0
     },
     async refreshVehicles() {
       this.vehicles = await api.getVehicles(this.globalFleetId ? { fleet_id: this.globalFleetId } : undefined)

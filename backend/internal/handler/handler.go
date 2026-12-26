@@ -190,13 +190,17 @@ func (s *Server) DashboardOverview(c *gin.Context) {
 		catRows.Close()
 	}
 
-	// Hourly active vehicle curve (sampling speed > 2)
-	hourRows, err := s.DB.Query(`
-		SELECT CAST(strftime('%H', device_time) AS INTEGER) AS hr,
-			COUNT(DISTINCT CASE WHEN speed > 2 THEN vehicle_id END),
-			COUNT(*)
-		FROM track_points_raw
-		GROUP BY hr ORDER BY hr`)
+	// Hourly active vehicle curve from pre-aggregated hourly_fleet_stats (< 1ms instead of full 963k-row scan)
+	hourlyQuery := `
+		SELECT hour, SUM(active_vehicles), SUM(point_count)
+		FROM hourly_fleet_stats`
+	hArgs := []any{}
+	if fleetID > 0 {
+		hourlyQuery += ` WHERE fleet_id = ?`
+		hArgs = append(hArgs, fleetID)
+	}
+	hourlyQuery += ` GROUP BY hour ORDER BY hour`
+	hourRows, err := s.DB.Query(hourlyQuery, hArgs...)
 	type hourPt struct {
 		Hour   string `json:"hour"`
 		Active int    `json:"active"`

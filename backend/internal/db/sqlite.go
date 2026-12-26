@@ -265,6 +265,13 @@ func Migrate(db *sql.DB) error {
 			UNIQUE(vehicle_id, stat_date),
 			FOREIGN KEY(vehicle_id) REFERENCES vehicles(id) ON DELETE CASCADE
 		);`,
+		`CREATE TABLE IF NOT EXISTS hourly_fleet_stats (
+			fleet_id INTEGER NOT NULL,
+			hour INTEGER NOT NULL,
+			active_vehicles INTEGER NOT NULL DEFAULT 0,
+			point_count INTEGER NOT NULL DEFAULT 0,
+			PRIMARY KEY(fleet_id, hour)
+		);`,
 		`CREATE TABLE IF NOT EXISTS import_logs (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
 			file_path TEXT NOT NULL,
@@ -296,4 +303,43 @@ func Migrate(db *sql.DB) error {
 		}
 	}
 	return nil
+}
+
+// RefreshHourlyStats rebuilds the pre-aggregated hourly_fleet_stats table from track_points_raw.
+func RefreshHourlyStats(db *sql.DB) error {
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`DELETE FROM hourly_fleet_stats`); err != nil {
+		_ = tx.Rollback()
+		return err
+	}
+	if _, err := tx.Exec(`
+		INSERT INTO hourly_fleet_stats (fleet_id, hour, active_vehicles, point_count)
+		SELECT v.fleet_id,
+			CAST(strftime('%H', r.device_time) AS INTEGER) AS hr,
+			COUNT(DISTINCT CASE WHEN r.speed > 2 THEN r.vehicle_id END),
+			COUNT(*)
+		FROM track_points_raw r
+		JOIN vehicles v ON v.id = r.vehicle_id
+		GROUP BY v.fleet_id, hr`); err != nil {
+		_ = tx.Rollback()
+		return err
+	}
+	return tx.Commit()
+}
+
+// EnsureHourlyStats populates hourly_fleet_stats once if empty and raw track data exists.
+func EnsureHourlyStats(db *sql.DB) error {
+	var cnt, rawCnt int
+	_ = db.QueryRow(`SELECT COUNT(*) FROM hourly_fleet_stats`).Scan(&cnt)
+	if cnt > 0 {
+		return nil
+	}
+	_ = db.QueryRow(`SELECT EXISTS(SELECT 1 FROM track_points_raw LIMIT 1)`).Scan(&rawCnt)
+	if rawCnt == 0 {
+		return nil
+	}
+	return RefreshHourlyStats(db)
 }
