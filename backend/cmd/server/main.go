@@ -12,6 +12,7 @@ import (
 	"xl-tms/internal/config"
 	"xl-tms/internal/db"
 	"xl-tms/internal/handler"
+	"xl-tms/internal/marketing"
 	"xl-tms/internal/replay"
 )
 
@@ -26,6 +27,9 @@ func main() {
 
 	if err := db.EnsureHourlyStats(sqlDB); err != nil {
 		log.Printf("[startup] warn: ensure hourly stats failed: %v", err)
+	}
+	if err := marketing.EnsureProfiles(sqlDB); err != nil {
+		log.Printf("[startup] warn: ensure marketing profiles failed: %v", err)
 	}
 
 	hub := replay.NewHub(sqlDB)

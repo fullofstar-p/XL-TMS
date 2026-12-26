@@ -57,6 +57,12 @@ const router = createRouter({
           component: () => import('@/views/Alerts.vue'),
           meta: { title: '司机告警', subtitle: '告警规则解析、处置闭环与安全评分排行' },
         },
+        {
+          path: 'marketing',
+          name: 'marketing',
+          component: () => import('@/views/Marketing.vue'),
+          meta: { title: '司机画像与营销', subtitle: '基于真实轨迹的司机分群画像与加油/充电/权益套餐推荐' },
+        },
       ],
     },
   ],

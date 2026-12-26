@@ -83,6 +83,8 @@ func (s *Server) Register(r *gin.Engine) {
 		api.PUT("/alerts/:id/handle", s.HandleAlert)
 
 		api.GET("/import/logs", s.ListImportLogs)
+
+		s.RegisterMarketing(api)
 	}
 	r.GET("/ws/replay", s.WSReplay)
 }

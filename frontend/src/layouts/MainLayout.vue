@@ -10,6 +10,7 @@ import {
   Navigation,
   Sparkles,
   AlertTriangle,
+  Gift,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -45,9 +46,10 @@ const navGroups: Array<{ label: string; items: Array<{ path: string; label: stri
     ],
   },
   {
-    label: '风控安全',
+    label: '风控与运营增长',
     items: [
       { path: '/alerts', label: '司机告警', icon: AlertTriangle, badge: true },
+      { path: '/marketing', label: '画像与套餐', icon: Gift },
     ],
   },
 ]
