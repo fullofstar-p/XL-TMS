@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --xl-red: #dc2626;
+  --xl-red-hover: #b91c1c;
+  --xl-red-soft: #fef2f2;
+  --xl-amber: #f59e0b;
+  --xl-green: #10b981;
+  --xl-blue: #2563eb;
+  --xl-slate: #64748b;
+  --xl-bg: #f3f5f8;
+  --xl-surface: #ffffff;
+  --xl-border: #e5e8ef;
+  --xl-text: #0f172a;
+  --xl-muted: #64748b;
+  --el-color-primary: #dc2626;
+  --el-color-primary-light-3: #e75c5c;
+  --el-color-primary-light-5: #ee9292;
+  --el-color-primary-light-7: #f4bebe;
+  --el-color-primary-light-8: #f8d4d4;
+  --el-color-primary-light-9: #fef2f2;
+  --el-color-primary-dark-2: #b91c1c;
+  --el-border-radius-base: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background-color: var(--xl-bg);
+  color: var(--xl-text);
+}
+
+.saas-card {
+  background: var(--xl-surface);
+  border: 1px solid var(--xl-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.saas-card-hover {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.saas-card-hover:hover {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  border-color: #d6dce6;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Clean AMap logo/info tweaks while keeping attribution visible */
+.amap-container {
+  font-family: inherit;
+}
+
+.xl-marker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #dc2626;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+}
+.xl-marker-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+}
+
+.xl-station-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+}
+.xl-station-marker.hub {
+  background: #dc2626;
+}
+.xl-station-marker.transfer {
+  background: #2563eb;
+}
+
+.xl-truck-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+  transition: transform 0.2s linear;
+}
+.xl-truck-arrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 11px solid #dc2626;
+  margin-top: -2px;
+}

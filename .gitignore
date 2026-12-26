@@ -1,0 +1,28 @@
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+frontend/.env.local
+
+# Database, binaries & staging imports
+data/
+*.db
+*.db-wal
+*.db-shm
+*.exe
+
+# Raw vehicle GPS Excel datasets (large / private)
+track*/
+*.xlsx
+*.xls
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
